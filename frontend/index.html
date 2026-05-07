@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart City Dashboard</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar glass-panel">
+        <div class="sidebar-top">
+          <div class="brand">
+            <div class="brand-mark"><span></span></div>
+            <div>
+              <p class="eyebrow">Urban Intelligence Grid</p>
+              <h1>Nova City</h1>
+            </div>
+          </div>
+
+          <nav class="nav-menu" aria-label="Dashboard sections">
+            <button class="nav-item active" data-section="dashboard">
+              <span class="nav-icon">01</span>
+              <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-section="traffic">
+              <span class="nav-icon">02</span>
+              <span>Traffic</span>
+            </button>
+            <button class="nav-item" data-section="air">
+              <span class="nav-icon">03</span>
+              <span>Air Quality</span>
+            </button>
+            <button class="nav-item" data-section="energy">
+              <span class="nav-icon">04</span>
+              <span>Energy</span>
+            </button>
+            <button class="nav-item" data-section="alerts">
+              <span class="nav-icon">05</span>
+              <span>Alerts</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer glass-card">
+          <p>Platform uptime</p>
+          <strong id="uptimeValue">--</strong>
+          <span id="lastUpdatedSidebar">Waiting for live telemetry</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar glass-panel">
+          <div>
+            <p class="eyebrow">Realtime smart city analytics</p>
+            <h2 id="pageTitle">Executive Monitoring Overview</h2>
+          </div>
+
+          <div class="topbar-actions">
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span id="pageStatus">Operations feed online</span>
+            </div>
+            <div class="topbar-meta">
+              <span>Last updated</span>
+              <strong id="lastUpdated">--</strong>
+            </div>
+            <button id="refreshButton" class="refresh-button">Refresh Data</button>
+          </div>
+        </header>
+
+        <section id="section-dashboard" class="view-section active" data-view="dashboard">
+          <div class="hero-panel glass-panel">
+            <div class="hero-copy">
+              <p class="eyebrow">Unified urban telemetry</p>
+              <h3>Citywide KPIs across mobility, environment, energy, and incident response.</h3>
+              <p>
+                Enterprise-grade operational visibility with live deltas,
+                forecast direction, and district-level intelligence from a
+                single analytics surface.
+              </p>
+            </div>
+            <div class="hero-visual">
+              <div class="hero-orbit orbit-one"></div>
+              <div class="hero-orbit orbit-two"></div>
+              <div class="hero-core"></div>
+            </div>
+          </div>
+
+          <div class="overview-grid" id="dashboardOverviewCards"></div>
+
+          <div class="split-grid">
+            <article class="glass-panel content-card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Performance snapshot</p>
+                  <h3>Topline operational KPIs</h3>
+                </div>
+                <span class="section-tag">Executive layer</span>
+              </div>
+              <div class="mini-kpi-grid" id="executiveKpis"></div>
+            </article>
+
+            <article class="glass-panel content-card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Priority signals</p>
+                  <h3>Cross-system highlights</h3>
+                </div>
+                <span class="section-tag">Live insights</span>
+              </div>
+              <div class="insight-stack" id="dashboardHighlights"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="section-traffic" class="view-section" data-view="traffic">
+          <div class="section-shell">
+            <article class="glass-panel content-card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Mobility analytics</p>
+                  <h3>Traffic KPI center</h3>
+                </div>
+                <span id="trafficStatus" class="section-tag">--</span>
+              </div>
+              <div class="kpi-grid" id="trafficKpis"></div>
+            </article>
+
+            <div class="split-grid">
+              <article class="glass-panel content-card">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Time-of-day demand</p>
+                    <h3>Congestion profile</h3>
+                  </div>
+                </div>
+                <div class="analytics-bars" id="trafficBars"></div>
+              </article>
+
+              <article class="glass-panel content-card">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Deeper analysis</p>
+                    <h3>Traffic detail panel</h3>
+                  </div>
+                </div>
+                <div class="detail-stack" id="trafficDetail"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="section-air" class="view-section" data-view="air">
+          <div class="section-shell">
+            <article class="glass-panel content-card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Atmospheric monitoring</p>
+                  <h3>Air quality KPI center</h3>
+                </div>
+                <span id="airStatus" class="section-tag">--</span>
+              </div>
+              <div class="kpi-grid" id="airKpis"></div>
+            </article>
+
+            <div class="split-grid">
+              <article class="glass-panel content-card">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Pollutant profile</p>
+                    <h3>Air composition</h3>
+                  </div>
+                </div>
+                <div class="metric-grid" id="airMetrics"></div>
+              </article>
+
+              <article class="glass-panel content-card">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Health intelligence</p>
+                    <h3>Air detail panel</h3>
+                  </div>
+                </div>
+                <div class="detail-stack" id="airDetail"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="section-energy" class="view-section" data-view="energy">
+          <div class="section-shell">
+            <article class="glass-panel content-card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Grid analytics</p>
+                  <h3>Energy KPI center</h3>
+                </div>
+                <span id="energyStatus" class="section-tag">--</span>
+              </div>
+              <div class="kpi-grid" id="energyKpis"></div>
+            </article>
+
+            <div class="split-grid">
+              <article class="glass-panel content-card">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Demand loads</p>
+                    <h3>Consumption profile</h3>
+                  </div>
+                </div>
+                <div class="analytics-bars" id="energyBars"></div>
+              </article>
+
+              <article class="glass-panel content-card">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Operational efficiency</p>
+                    <h3>Energy detail panel</h3>
+                  </div>
+                </div>
+                <div class="detail-stack" id="energyDetail"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="section-alerts" class="view-section" data-view="alerts">
+          <div class="section-shell">
+            <article class="glass-panel content-card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Incident operations</p>
+                  <h3>Alert command center</h3>
+                </div>
+                <span id="alertsStatus" class="section-tag">--</span>
+              </div>
+              <div class="kpi-grid alert-summary-grid" id="alertsKpis"></div>
+            </article>
+
+            <article class="glass-panel content-card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Response queue</p>
+                  <h3>Alert timeline</h3>
+                </div>
+              </div>
+              <div class="alerts-list" id="alertsList"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
